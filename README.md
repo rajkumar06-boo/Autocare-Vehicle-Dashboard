@@ -76,19 +76,6 @@ AutoCare is a purely client-side Vite SPA requiring **no environment variables o
 
 ---
 
-## Screenshots
-
-| View | Description |
-| --- | --- |
-| **Dashboard** | Vehicle profile, dynamic radial health score, and 6 live sensor metric cards. |
-| **Live Monitoring** | Driving profile switcher, fault condition injectors, sparklines, and streaming frame log. |
-| **Diagnostics** | Active/historical alert log and OBD-II trouble code reference drawer. |
-| **Maintenance** | Illustrative preventive maintenance checklist with service logging. |
-| **Analytics** | Interactive 2x2 Recharts grid with threshold reference lines and CSV export. |
-| **Settings** | Units, update frequency, custom fault thresholds, and JSON backup export. |
-
-*(Add your captured screenshots to `docs/screenshots/` and link them here before publishing.)*
-
 ---
 
 ## Architecture Overview
