@@ -1,0 +1,6 @@
+{
+  "name": "AutoCare",
+  "description": "Smart vehicle health monitoring, simulated OBD-II diagnostics, intelligent fault detection, and predictive maintenance dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
