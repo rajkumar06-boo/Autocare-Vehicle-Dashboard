@@ -17,7 +17,7 @@ AutoCare is an educational automotive diagnostics and predictive maintenance web
   - Vehicle Speed (`PID 0x0D`)
   - Intake Air Temperature (`PID 0x0F`)
   - Includes **Driving Profiles** (`Idle`, `City`, `Highway`, `High Stress`), **session min/avg/max sparklines**, a streaming telemetry table, and **one-click fault injection scenarios** to test alert rules live.
-- **Vehicle Diagnostics & DTC Library**: Includes simulated OBD-II trouble codes (`P0300`, `P0171`, `P0420`, `P0115`, `P0562`) with descriptions, severity ratings, possible causes, recommended inspections, active/historical alert filtering, search, and an interactive scan simulation.
+- **Vehicle Diagnostics & DTC Reference**: Includes general OBD-II reference definitions (`P0300`, `P0171`, `P0420`, `P0115`, `P0562`) with possible causes and inspection guidance. These definitions are separate from simulated sensor threshold alerts; the browser demo does not read real ECU fault codes.
 - **Rule-Based Simulated Sensor Alerts**:
   - Coolant temperature above the configured demo threshold → `SIM-COOLANT-TEMP-HIGH`
   - System voltage below the configured demo threshold → `SIM-SYSTEM-VOLTAGE-LOW`
