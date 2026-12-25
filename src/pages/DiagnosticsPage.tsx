@@ -47,11 +47,6 @@ export function DiagnosticsPage({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDtc, setSelectedDtc] = useState<DtcDefinition>(DTC_CATALOG[0]);
 
-  const activeCodes = useMemo(
-    () => new Set(activeAlerts.map((a) => a.code)),
-    [activeAlerts]
-  );
-
   const displayedAlerts = useMemo(() => {
     const base =
       alertTab === 'active'
@@ -90,10 +85,10 @@ export function DiagnosticsPage({
             OBD-II Fault Diagnostics
           </h2>
           <p className="mt-1 text-xs text-neutral-400 max-w-2xl leading-relaxed">
-            Simulated trouble codes and rule-based alerts for educational demonstration.
+            Simulated sensor threshold alerts are separate from the standard OBD-II code reference.
             {lastScanAt
-              ? ` Last scan completed at ${formatTimeShort(lastScanAt)}.`
-              : ' Click Run Diagnostic Scan to re-evaluate all active thresholds.'}
+              ? ` Last simulated threshold evaluation at ${formatTimeShort(lastScanAt)}.`
+              : ' No ECU connection is active; run an evaluation of the simulated readings below.'}
           </p>
         </div>
 
@@ -107,7 +102,7 @@ export function DiagnosticsPage({
             className={`h-4 w-4 ${isScanning ? 'animate-spin' : ''}`}
             aria-hidden="true"
           />
-          {isScanning ? 'Scanning ECU...' : 'Run Diagnostic Scan'}
+          {isScanning ? 'Evaluating readings...' : 'Evaluate Simulated Readings'}
         </button>
       </section>
 
@@ -176,7 +171,7 @@ export function DiagnosticsPage({
               <CheckCircle2 className="h-8 w-8 text-emerald-400" aria-hidden="true" />
               <p className="mt-3 text-sm font-medium text-neutral-200">
                 {alertTab === 'active'
-                  ? 'No active diagnostic alerts detected'
+                  ? 'No active simulated threshold alerts'
                   : 'No matching alert records'}
               </p>
               <p className="mt-1 text-xs text-neutral-400 max-w-md">
@@ -267,14 +262,13 @@ export function DiagnosticsPage({
               OBD-II Fault Code Library
             </h3>
             <p className="mt-0.5 text-xs text-neutral-400">
-              Select a diagnostic trouble code to view causes and inspection steps
+              Standard code definitions are shown separately from simulated sensor alerts
             </p>
           </div>
 
           <ul className="divide-y divide-white/[0.06]">
             {filteredCatalog.map((dtc) => {
               const isSelected = selectedDtc.code === dtc.code;
-              const isActiveCode = activeCodes.has(dtc.code);
               const isCrit = dtc.severity === 'critical';
 
               return (
@@ -293,12 +287,6 @@ export function DiagnosticsPage({
                         <span className={isCrit ? 'text-red-400' : 'text-amber-400'}>
                           {isCrit ? 'Critical' : 'Warning'}
                         </span>
-                        {isActiveCode && (
-                          <>
-                            <span className="text-neutral-600">·</span>
-                            <span className="font-medium text-red-300">Triggered</span>
-                          </>
-                        )}
                       </div>
                       <div className="mt-1 text-sm font-medium text-neutral-100">
                         {dtc.title}
@@ -336,15 +324,6 @@ export function DiagnosticsPage({
               </h3>
             </div>
 
-            {DTC_TEST_MAP[selectedDtc.code] && (
-              <button
-                type="button"
-                onClick={() => onTriggerFault(DTC_TEST_MAP[selectedDtc.code]!)}
-                className="rounded-lg border border-white/[0.12] bg-[#1E1E1E] px-3.5 py-2 text-xs font-medium text-neutral-200 hover:bg-[#000D57] hover:border-[#5B7BFF]/40 hover:text-white transition-colors whitespace-nowrap"
-              >
-                Simulate Condition
-              </button>
-            )}
           </div>
 
           <div className="mt-6 space-y-6">
@@ -395,7 +374,7 @@ export function DiagnosticsPage({
             <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.06] bg-[#121212] p-4 text-xs text-neutral-400">
               <Info className="h-4 w-4 text-neutral-400 shrink-0 mt-0.5" aria-hidden="true" />
               <p className="leading-relaxed">
-                Diagnostic information above is illustrative educational content. Always consult
+                This code library describes standard OBD-II meanings; it is not populated by the simulated threshold alerts above. Diagnostic information is educational content. Always consult
                 manufacturer service documentation and a qualified automotive technician before
                 performing repairs on a real vehicle.
               </p>
