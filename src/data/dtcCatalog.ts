@@ -20,7 +20,7 @@ export const DTC_CATALOG: DtcDefinition[] = [
       'Smoke-test the intake tract for unmetered vacuum leaks',
       'Review live fuel trim values (STFT / LTFT) under load',
     ],
-    relatedSensors: ['rpm', 'engineLoad'],
+    relatedSensors: [],
     typicalSymptoms: 'Rough idle, hesitation during acceleration, unstable RPM readings.',
   },
   {
@@ -42,7 +42,7 @@ export const DTC_CATALOG: DtcDefinition[] = [
       'Measure fuel rail pressure at idle and under throttle',
       'Inspect upstream exhaust manifold gasket for leaks',
     ],
-    relatedSensors: ['engineLoad', 'rpm'],
+    relatedSensors: [],
     typicalSymptoms: 'May include rough or unstable idle, hesitation, reduced power, or reduced fuel economy; some vehicles may show no obvious symptoms.',
   },
   {
