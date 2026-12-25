@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 class DtcInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    code: str = Field(pattern=r"^[PBCU][0-9A-Fa-f]{4}$", description="A supplied standard OBD-II DTC.")
+    code: str = Field(pattern=r"^[PpBbCcUu][0-9A-Fa-f]{4}$", description="A supplied standard OBD-II DTC.")
     status: Literal["current", "pending", "permanent", "unknown"] = "unknown"
 
     @field_validator("code")
