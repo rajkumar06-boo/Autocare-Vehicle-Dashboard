@@ -72,6 +72,7 @@ export default function App() {
               faultInjection={store.faultInjection}
               isSimulating={store.isSimulating}
               onSetDrivingProfile={store.setDrivingProfile}
+              onTriggerFault={store.triggerFaultInjection}
               onToggleSimulation={store.toggleSimulation}
             />
           )}
@@ -85,7 +86,6 @@ export default function App() {
               onRunScan={store.runDiagnosticScan}
               onResolveAlert={store.resolveAlert}
               onClearHistory={store.clearAlertHistory}
-              onTriggerFault={store.triggerFaultInjection}
             />
           )}
 
