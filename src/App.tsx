@@ -86,7 +86,6 @@ export default function App() {
               onRunScan={store.runDiagnosticScan}
               onResolveAlert={store.resolveAlert}
               onClearHistory={store.clearAlertHistory}
-              onTriggerFault={store.triggerFaultInjection}
             />
           )}
 
@@ -122,7 +121,7 @@ export default function App() {
         <footer className="border-t border-white/[0.06] px-4 py-4 sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-[1380px] flex-col gap-1 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
             <span>AutoCare · Educational OBD-II Simulation Prototype</span>
-            <span>All readings, fault codes, and service intervals are simulated.</span>
+            <span>Sensor readings and threshold alerts are simulated; the DTC library provides general reference definitions.</span>
           </div>
         </footer>
       </div>

@@ -73,7 +73,7 @@ export function evaluateFaultRules(
   if (reading.coolantTemp > thresholds.coolantCriticalC) {
     rules.push({
       ruleKey: 'coolant_overheat',
-      code: 'P0115',
+      code: 'SIM-COOLANT-TEMP-HIGH',
       title: 'Critical Overheating Alert',
       sensor: 'coolantTemp',
       severity: 'critical',
@@ -85,7 +85,7 @@ export function evaluateFaultRules(
   } else if (reading.coolantTemp > thresholds.coolantWarningC) {
     rules.push({
       ruleKey: 'coolant_elevated',
-      code: 'P0115',
+      code: 'SIM-COOLANT-TEMP-HIGH',
       title: 'Elevated Coolant Temperature',
       sensor: 'coolantTemp',
       severity: 'warning',
@@ -100,7 +100,7 @@ export function evaluateFaultRules(
   if (reading.batteryVoltage < thresholds.batteryLowCriticalV) {
     rules.push({
       ruleKey: 'battery_critical',
-      code: 'P0562',
+      code: 'SIM-SYSTEM-VOLTAGE-LOW',
       title: 'Critical Low System Voltage',
       sensor: 'batteryVoltage',
       severity: 'critical',
@@ -112,7 +112,7 @@ export function evaluateFaultRules(
   } else if (reading.batteryVoltage < thresholds.batteryLowWarningV) {
     rules.push({
       ruleKey: 'battery_low',
-      code: 'P0562',
+      code: 'SIM-SYSTEM-VOLTAGE-LOW',
       title: 'Low Battery Warning',
       sensor: 'batteryVoltage',
       severity: 'warning',
@@ -127,7 +127,7 @@ export function evaluateFaultRules(
   if (reading.engineLoad > thresholds.engineLoadWarningPct) {
     rules.push({
       ruleKey: 'engine_load_high',
-      code: 'P0420',
+      code: 'SIM-ENGINE-LOAD-HIGH',
       title: 'High Engine Load Warning',
       sensor: 'engineLoad',
       severity: reading.engineLoad > 96 ? 'critical' : 'warning',
@@ -142,7 +142,7 @@ export function evaluateFaultRules(
   if (reading.rpm > thresholds.rpmHighCritical) {
     rules.push({
       ruleKey: 'rpm_overspeed',
-      code: 'P0300',
+      code: 'SIM-ENGINE-RPM-OUT-OF-RANGE',
       title: 'Engine Over-Speed / Abnormal RPM',
       sensor: 'rpm',
       severity: 'critical',
@@ -154,7 +154,7 @@ export function evaluateFaultRules(
   } else if (reading.rpm > thresholds.rpmHighWarning) {
     rules.push({
       ruleKey: 'rpm_high',
-      code: 'P0300',
+      code: 'SIM-ENGINE-RPM-OUT-OF-RANGE',
       title: 'Engine Performance Warning (High RPM)',
       sensor: 'rpm',
       severity: 'warning',
@@ -165,7 +165,7 @@ export function evaluateFaultRules(
   } else if (reading.rpm < thresholds.rpmLowWarning) {
     rules.push({
       ruleKey: 'rpm_low',
-      code: 'P0300',
+      code: 'SIM-ENGINE-RPM-OUT-OF-RANGE',
       title: 'Engine Performance Warning (Low Idle RPM)',
       sensor: 'rpm',
       severity: reading.rpm < 420 ? 'critical' : 'warning',
@@ -180,7 +180,7 @@ export function evaluateFaultRules(
   if (reading.intakeAirTemp > thresholds.intakeAirWarningC) {
     rules.push({
       ruleKey: 'intake_air_high',
-      code: 'P0171',
+      code: 'SIM-INTAKE-AIR-TEMP-HIGH',
       title: 'High Intake Air Temperature',
       sensor: 'intakeAirTemp',
       severity: reading.intakeAirTemp > thresholds.intakeAirWarningC + 8 ? 'critical' : 'warning',

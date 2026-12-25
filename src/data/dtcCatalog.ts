@@ -7,7 +7,7 @@ export const DTC_CATALOG: DtcDefinition[] = [
     system: 'Ignition & Combustion',
     severity: 'critical',
     description:
-      'The simulated engine control module detected irregular crankshaft acceleration across more than one cylinder, indicating inconsistent combustion events.',
+      'The engine control module detected misfire events affecting multiple cylinders or events not isolated to one cylinder. The code identifies a misfire condition, not the failed component.',
     possibleCauses: [
       'Worn or fouled spark plugs or failing ignition coils',
       'Fuel delivery imbalance (weak fuel pump or clogged injectors)',
@@ -20,7 +20,7 @@ export const DTC_CATALOG: DtcDefinition[] = [
       'Smoke-test the intake tract for unmetered vacuum leaks',
       'Review live fuel trim values (STFT / LTFT) under load',
     ],
-    relatedSensors: ['rpm', 'engineLoad'],
+    relatedSensors: [],
     typicalSymptoms: 'Rough idle, hesitation during acceleration, unstable RPM readings.',
   },
   {
@@ -29,7 +29,7 @@ export const DTC_CATALOG: DtcDefinition[] = [
     system: 'Fuel & Air Metering',
     severity: 'warning',
     description:
-      'Excess air or insufficient fuel has been detected on Bank 1. Fuel trims exceed nominal correction thresholds during closed-loop operation.',
+      'Fuel-trim feedback indicates a lean air-fuel condition on Bank 1. The code does not, by itself, identify whether the cause is unmetered air, fuel delivery, measurement, or an exhaust/sensor issue.',
     possibleCauses: [
       'Contaminated or drifted Mass Air Flow (MAF) sensor',
       'Cracked vacuum hoses or leaking intake boot',
@@ -42,8 +42,8 @@ export const DTC_CATALOG: DtcDefinition[] = [
       'Measure fuel rail pressure at idle and under throttle',
       'Inspect upstream exhaust manifold gasket for leaks',
     ],
-    relatedSensors: ['intakeAirTemp', 'engineLoad', 'rpm'],
-    typicalSymptoms: 'Reduced fuel economy, slight surging at highway speeds, warm intake readings.',
+    relatedSensors: [],
+    typicalSymptoms: 'May include rough or unstable idle, hesitation, reduced power, or reduced fuel economy; some vehicles may show no obvious symptoms.',
   },
   {
     code: 'P0420',
@@ -51,7 +51,7 @@ export const DTC_CATALOG: DtcDefinition[] = [
     system: 'Emissions & Exhaust',
     severity: 'warning',
     description:
-      'Downstream oxygen sensor waveform closely mirrors upstream readings, suggesting reduced oxygen storage capacity inside the catalytic converter.',
+      'The vehicle control module detected catalyst-monitor efficiency below its calibrated threshold for Bank 1. Monitor strategies and enable conditions vary by vehicle; the code does not automatically prove the catalytic converter must be replaced.',
     possibleCauses: [
       'Aging or thermally damaged catalytic converter substrate',
       'Exhaust leak between upstream and downstream O2 sensors',
@@ -64,30 +64,29 @@ export const DTC_CATALOG: DtcDefinition[] = [
       'Verify engine runs clean with no active misfire codes first',
       'Inspect catalytic converter temperature differential (inlet vs outlet)',
     ],
-    relatedSensors: ['engineLoad', 'coolantTemp'],
+    relatedSensors: [],
     typicalSymptoms: 'Usually no drivability change; occasional sulfur odor or lowered efficiency.',
   },
   {
     code: 'P0115',
-    title: 'Engine Coolant Temperature Circuit Malfunction',
-    system: 'Thermal Management',
-    severity: 'critical',
+    title: 'Engine Coolant Temperature Sensor 1 Circuit',
+    system: 'Engine Management & Sensors',
+    severity: 'warning',
     description:
-      'Coolant temperature reading is outside the expected electrical range or exceeds safe operating limits, risking improper fuel mixture and engine overheating.',
+      'The control module detected an electrical range or performance problem in the Engine Coolant Temperature (ECT) sensor circuit. This is a circuit-related code; it is not simply an overheating code.',
     possibleCauses: [
       'Failing ECT (Engine Coolant Temperature) sensor thermistor',
       'Corroded connector pins or damaged sensor wiring harness',
-      'Stuck-closed thermostat or low coolant level',
-      'Cooling fan relay malfunction or radiator airflow blockage',
+      'Reference voltage, sensor ground, connector, or wiring fault',
     ],
     recommendedInspection: [
-      'Allow engine to cool, then verify coolant level and mixture',
-      'Inspect ECT sensor electrical connector for corrosion or looseness',
-      'Test cooling fan activation temperature and thermostat opening',
-      'Pressure-test the cooling system to rule out hidden leaks',
+      'After a cold soak, compare scan-tool ECT with ambient temperature for plausibility',
+      'Inspect the ECT connector and harness for corrosion, damage, or poor pin fit',
+      'Test the sensor circuit, reference, and ground using the manufacturer procedure',
+      'If actual overheating is also reported, diagnose the cooling system separately',
     ],
     relatedSensors: ['coolantTemp'],
-    typicalSymptoms: 'High temperature reading, cooling fan running continuously, poor cold starts.',
+    typicalSymptoms: 'May include an implausible coolant-temperature reading, poor cold-start fuelling, or cooling-fan behaviour; verify the actual symptoms and scan data.',
   },
   {
     code: 'P0562',
@@ -95,7 +94,7 @@ export const DTC_CATALOG: DtcDefinition[] = [
     system: 'Charging & Electrical',
     severity: 'warning',
     description:
-      'Simulated ECU supply voltage dropped below the nominal 11.8V operating floor, which can degrade ignition energy and electronic module stability.',
+      'The control module detected system voltage below its calibrated threshold. The applicable threshold and test conditions are vehicle-specific; a single generic voltage reading is not enough to identify the failed component.',
     possibleCauses: [
       'Weak or aging 12V lead-acid / AGM starter battery',
       'Alternator output degradation or failing voltage regulator',
@@ -104,7 +103,7 @@ export const DTC_CATALOG: DtcDefinition[] = [
     ],
     recommendedInspection: [
       'Perform a battery conductance and cold-cranking-amp load test',
-      'Measure alternator charging voltage at 2,000 RPM (expect 13.5–14.7V)',
+      'Test battery condition and charging-system output using the vehicle manufacturer specifications and specified operating conditions',
       'Clean and torque battery posts and inspect main ground cables',
       'Check serpentine belt tension and glazing condition',
     ],
