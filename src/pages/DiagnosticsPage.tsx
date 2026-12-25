@@ -10,6 +10,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { DTC_CATALOG } from '../data/dtcCatalog';
+import { DiagnosticAssistant } from '../components/DiagnosticAssistant';
 import { DiagnosticAlert, DtcDefinition } from '../types/autocare';
 import { formatTimeShort } from '../utils/formatters';
 
@@ -96,6 +97,8 @@ export function DiagnosticsPage({
           {isScanning ? 'Evaluating readings...' : 'Evaluate Simulated Readings'}
         </button>
       </section>
+
+      <DiagnosticAssistant />
 
       {/* Active & Historical Diagnostic Alerts */}
       <section className="rounded-2xl border border-white/[0.08] bg-[#171717] overflow-hidden">
