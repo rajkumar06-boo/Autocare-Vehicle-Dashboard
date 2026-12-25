@@ -13,7 +13,7 @@ def test_p0115_is_not_described_as_an_overheating_code() -> None:
     finding = result["findings"][0]
 
     assert finding["code"] == "P0115"
-    assert "sensor circuit" in finding["title"].lower()
+    assert "sensor 1 circuit" in finding["title"].lower()
     assert "not, by itself, an overheating code" in finding["interpretation"]
 
 
