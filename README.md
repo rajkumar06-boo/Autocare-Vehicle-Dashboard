@@ -18,13 +18,15 @@ AutoCare is an educational automotive diagnostics and predictive maintenance web
   - Intake Air Temperature (`PID 0x0F`)
   - Includes **Driving Profiles** (`Idle`, `City`, `Highway`, `High Stress`), **session min/avg/max sparklines**, a streaming telemetry table, and **one-click fault injection scenarios** to test alert rules live.
 - **Vehicle Diagnostics & DTC Library**: Includes simulated OBD-II trouble codes (`P0300`, `P0171`, `P0420`, `P0115`, `P0562`) with descriptions, severity ratings, possible causes, recommended inspections, active/historical alert filtering, search, and an interactive scan simulation.
-- **Intelligent Rule-Based Fault Detection**:
-  - Coolant temperature `> 110°C` → Critical overheating alert (`P0115`)
-  - Battery voltage `< 11.8V` → Low battery warning (`P0562`)
-  - Engine load `> 90%` → High engine load warning (`P0420`)
-  - Abnormal RPM readings → Engine performance warning (`P0300`)
-  - High intake air temperature → Airflow/heat-soak warning (`P0171`)
-  - Dedicated slide-over **Diagnostic Alerts Notification Panel** clearly distinguishing simulated alerts from real ECU diagnostics.
+- **Rule-Based Simulated Sensor Alerts**:
+  - Coolant temperature above the configured demo threshold → `SIM-COOLANT-TEMP-HIGH`
+  - System voltage below the configured demo threshold → `SIM-SYSTEM-VOLTAGE-LOW`
+  - Engine load above the configured demo threshold → `SIM-ENGINE-LOAD-HIGH`
+  - RPM outside the configured demo range → `SIM-ENGINE-RPM-OUT-OF-RANGE`
+  - Intake-air temperature above the configured demo threshold → `SIM-INTAKE-AIR-TEMP-HIGH`
+  - These are simulator event identifiers, not standard OBD-II DTCs. The standard DTC reference catalog is separate.
+  - Dedicated slide-over **Diagnostic Alerts Notification Panel** clearly distinguishes simulated alerts from real ECU diagnostics.
+
 - **Predictive Maintenance Planner**: Tracks illustrative intervals for engine oil inspection, battery health inspection, coolant system inspection, air filter replacement, and brake system inspection. Users can log completed services, add custom items, and inspect service history (persisted via `localStorage`).
 - **Interactive Telemetry Analytics**: Real-time **Recharts** visualizations for Engine RPM, Coolant Temperature, Battery Voltage, and Engine Load with threshold reference lines, configurable window sizes (20 / 40 / 60 readings), and CSV export.
 - **Settings & Persistence**: Vehicle profile customization, Metric (`°C`, `km/h`) / Imperial (`°F`, `mph`) toggle, refresh interval selector, editable alert thresholds, JSON backup export, and `localStorage` persistence.
@@ -98,6 +100,12 @@ src/
 ├── components/                  # Reusable UI shell, SensorCard, gauges, notification panel
 └── pages/                       # Dashboard, Live Monitoring, Diagnostics, Maintenance, Analytics, Settings
 ```
+
+---
+
+## AI-agent diagnostic skill
+
+A separate Agensi-oriented skill package is maintained in [`agensi-skill/`](./agensi-skill/). It provides cautious DTC interpretation, multi-code correlation, sensor-data context, safety guidance, and a diagnostic report template. It does not connect to an ECU or retrieve live vehicle data.
 
 ---
 
