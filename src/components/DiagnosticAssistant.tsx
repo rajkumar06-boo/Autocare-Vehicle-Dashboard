@@ -23,7 +23,7 @@ export function DiagnosticAssistant() {
 
     const codes = [...new Set(
       codesInput
-        .split(/[\\s,;]+/)
+        .split(/[\s,;]+/)
         .map((code) => code.trim().toUpperCase())
         .filter(Boolean)
     )];
@@ -35,7 +35,7 @@ export function DiagnosticAssistant() {
     }
 
     const symptoms = symptomsInput
-      .split(/[\\n;]+/)
+      .split(/[\n;]+/)
       .map((symptom) => symptom.trim())
       .filter(Boolean);
 
