@@ -10,7 +10,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { DTC_CATALOG } from '../data/dtcCatalog';
-import { DiagnosticAlert, DtcDefinition, FaultInjection } from '../types/autocare';
+import { DiagnosticAlert, DtcDefinition } from '../types/autocare';
 import { formatTimeShort } from '../utils/formatters';
 
 interface DiagnosticsPageProps {
@@ -21,17 +21,9 @@ interface DiagnosticsPageProps {
   onRunScan: () => void;
   onResolveAlert: (id: string) => void;
   onClearHistory: () => void;
-  onTriggerFault: (mode: FaultInjection) => void;
 }
 
 type AlertTab = 'active' | 'historical' | 'all';
-
-const DTC_TEST_MAP: Partial<Record<string, FaultInjection>> = {
-  P0115: 'overheat',
-  P0562: 'low_battery',
-  P0420: 'high_load',
-  P0300: 'rpm_anomaly',
-};
 
 export function DiagnosticsPage({
   activeAlerts,
@@ -41,7 +33,6 @@ export function DiagnosticsPage({
   onRunScan,
   onResolveAlert,
   onClearHistory,
-  onTriggerFault,
 }: DiagnosticsPageProps) {
   const [alertTab, setAlertTab] = useState<AlertTab>('active');
   const [searchQuery, setSearchQuery] = useState('');
@@ -82,7 +73,7 @@ export function DiagnosticsPage({
       <section className="flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#171717] p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-display text-xl font-semibold text-white">
-            OBD-II Fault Diagnostics
+            Diagnostic Alerts & OBD-II Reference
           </h2>
           <p className="mt-1 text-xs text-neutral-400 max-w-2xl leading-relaxed">
             Simulated sensor threshold alerts are separate from the standard OBD-II code reference.
@@ -176,7 +167,7 @@ export function DiagnosticsPage({
               </p>
               <p className="mt-1 text-xs text-neutral-400 max-w-md">
                 {alertTab === 'active'
-                  ? 'Select a fault code below and choose Simulate Condition to observe intelligent rule-based alerting.'
+                  ? 'The alert list above evaluates simulated readings. The code library below contains standard OBD-II definitions.'
                   : 'Try switching alert filters or clearing your search query.'}
               </p>
             </div>
