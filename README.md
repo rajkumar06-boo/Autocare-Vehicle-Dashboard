@@ -2,7 +2,7 @@
 
 AutoCare is an educational automotive diagnostics and predictive maintenance application with a React dashboard and a Python/FastAPI diagnostic API. The browser continues to simulate telemetry for demonstration, while the backend analyses explicitly supplied DTCs, symptoms, and sensor readings using deterministic rules, cautious code correlations, and an optional LLM explanation layer.
 
-> **Disclaimer:** AutoCare is an educational prototype. All sensor streams, alerts, diagnostic trouble codes, and maintenance schedules are simulated client-side. It does not connect to an actual vehicle, OBD-II dongle, or ECU.
+> **Disclaimer:** AutoCare is an educational prototype. Dashboard telemetry and threshold alerts are simulated. The diagnostic assistant analyses only DTCs, symptoms, and sensor values explicitly submitted by the user; it does not connect to an actual vehicle, OBD-II dongle, or ECU.
 
 ---
 
@@ -135,7 +135,7 @@ A separate Agensi-oriented skill package is maintained in [`agensi-skill/`](./ag
 
 ## Known Limitations
 
-- **Simulated Data Only**: Readings are mathematically generated in the browser rather than read from a real CAN bus or ELM327 Bluetooth/USB OBD-II adapter.
+- **No Direct Vehicle Connection**: The browser telemetry is simulated. The backend can analyse scan results entered by a user, but it does not retrieve data from a real CAN bus or ELM327 Bluetooth/USB OBD-II adapter.
 - **Single-Browser Persistence**: Settings, maintenance records, and alert logs are stored in `localStorage` and do not sync across devices.
 - **Illustrative Maintenance Intervals**: Service schedules use generic passenger vehicle baselines rather than VIN-specific OEM maintenance tables.
 
