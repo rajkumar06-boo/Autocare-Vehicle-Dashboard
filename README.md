@@ -1,8 +1,8 @@
 # AutoCare — Smart Vehicle Health Monitoring Dashboard
 
-AutoCare is an educational automotive diagnostics and predictive maintenance web application that simulates an **OBD-II diagnostic system**. It generates live vehicle sensor readings, evaluates threshold-based fault detection rules, displays standard diagnostic trouble codes (DTCs), tracks illustrative preventive maintenance intervals, and plots real-time telemetry charts—all directly in the browser with no backend or paid API keys required.
+AutoCare is an educational automotive diagnostics and predictive maintenance application with a React dashboard and a Python/FastAPI diagnostic API. The browser continues to simulate telemetry for demonstration, while the backend analyses explicitly supplied DTCs, symptoms, and sensor readings using deterministic rules, cautious code correlations, and an optional LLM explanation layer.
 
-> **Disclaimer:** AutoCare is an educational prototype. All sensor streams, alerts, diagnostic trouble codes, and maintenance schedules are simulated client-side. It does not connect to an actual vehicle, OBD-II dongle, or ECU.
+> **Disclaimer:** AutoCare is an educational prototype. Dashboard telemetry and threshold alerts are simulated. The diagnostic assistant analyses only DTCs, symptoms, and sensor values explicitly submitted by the user; it does not connect to an actual vehicle, OBD-II dongle, or ECU.
 
 ---
 
@@ -40,6 +40,8 @@ AutoCare is an educational automotive diagnostics and predictive maintenance web
 - **Tailwind CSS v4** (styling, custom `#0D0D0D` / `#171717` / `#000D57` dark theme)
 - **Recharts** (interactive telemetry charts & sparklines)
 - **Lucide React** (crisp UI iconography)
+- **FastAPI + Pydantic** (validated Python diagnostic API)
+- **pytest** (backend diagnostic and API tests)
 - **localStorage** (client-side persistence for settings, service records, and alert history)
 
 ---
@@ -60,6 +62,28 @@ npm run dev
 
 Open `http://localhost:3000` in your browser.
 
+### Python Diagnostic Backend
+
+Start the API from the repository root:
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+pip install -r backend/requirements.txt
+uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
+```
+
+The API health endpoint is `http://127.0.0.1:8000/health`; interactive documentation is at `http://127.0.0.1:8000/docs`. The React diagnostics assistant calls `POST /api/v1/diagnostics/analyze`. Set `VITE_DIAGNOSTIC_API_URL` when the API is hosted somewhere other than the local default.
+
+To run backend tests: `pytest backend/tests`.
+
+The optional LLM explanation adapter is disabled unless `LLM_API_KEY` is configured on the backend. Its endpoint and model can be set with `LLM_API_URL` and `LLM_MODEL`. Never put provider secrets in frontend environment variables or commit them to Git. See [backend/README.md](./backend/README.md) for details.
+
+> The API provides preliminary decision support, not a confirmed diagnosis. It analyses only the information submitted by the user and does not connect to an ECU or OBD-II adapter.
+
+---
+
 ### Production Build
 
 ```bash
@@ -71,7 +95,7 @@ npm run preview
 
 ## Deployment
 
-AutoCare is a purely client-side Vite SPA requiring **no environment variables or API keys**.
+The Vite frontend can be deployed as a static site. The Python diagnostic API must be deployed separately as a Python web service; configure the frontend's `VITE_DIAGNOSTIC_API_URL` and the backend's `FRONTEND_ORIGINS` for the deployed domains. An LLM provider key is optional and belongs only on the backend.
 
 - **Vercel**: Import the GitHub repository, keep the default Vite framework preset (`Build Command: npm run build`, `Output Directory: dist`), and deploy.
 - **GitHub Pages**: Build with `npm run build` and publish the `dist/` directory using GitHub Actions (`actions/deploy-pages`). If hosting under a repository subpath (e.g. `https://<user>.github.io/autocare/`), configure `base: '/autocare/'` in `vite.config.ts`.
@@ -111,7 +135,7 @@ A separate Agensi-oriented skill package is maintained in [`agensi-skill/`](./ag
 
 ## Known Limitations
 
-- **Simulated Data Only**: Readings are mathematically generated in the browser rather than read from a real CAN bus or ELM327 Bluetooth/USB OBD-II adapter.
+- **No Direct Vehicle Connection**: The browser telemetry is simulated. The backend can analyse scan results entered by a user, but it does not retrieve data from a real CAN bus or ELM327 Bluetooth/USB OBD-II adapter.
 - **Single-Browser Persistence**: Settings, maintenance records, and alert logs are stored in `localStorage` and do not sync across devices.
 - **Illustrative Maintenance Intervals**: Service schedules use generic passenger vehicle baselines rather than VIN-specific OEM maintenance tables.
 
